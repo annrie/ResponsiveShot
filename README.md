@@ -46,6 +46,21 @@
 
 ResponsiveShot launches Chrome, opens a target URL, and saves screenshots for multiple viewport widths in one run.
 
+## Installation
+
+1. Download the `.zip` file from the [latest release](https://github.com/annrie/ResponsiveShot/releases/latest) (Intel and Apple Silicon).
+2. Unzip it and drag ResponsiveShot into your Applications folder.
+3. Follow "First launch" below to open it.
+
+You also need Chrome or Chromium on your Mac. The other tools under [Requirements](#requirements) are only for building from source.
+
+### First launch
+
+ResponsiveShot is not notarized by Apple, so macOS blocks it the first time you open it. Close the warning, then follow the steps below. After that, it opens normally.
+
+- **macOS 15 or later:** Open System Settings > Privacy & Security, scroll down to Security, and click "Open Anyway". Click "Open Anyway" again in the confirmation window, then enter your login password. The button in System Settings is available for about an hour after you try to open the app.
+- **macOS 14 or earlier:** Right-click the app and choose "Open".
+
 ## Features
 
 - Capture multiple viewport widths in one run
@@ -161,7 +176,7 @@ Expected output:
 x86_64 arm64
 ```
 
-The app is unsigned. On first launch, right-click → Open, or clear the quarantine flag:
+The app is ad-hoc signed but not notarized. Instead of the steps in [First launch](#first-launch), you can also clear the quarantine flag in Terminal:
 
 ```bash
 xattr -dr com.apple.quarantine ResponsiveShot.app
@@ -189,6 +204,21 @@ xattr -dr com.apple.quarantine ResponsiveShot.app
 ---
 
 ResponsiveShot は Chrome を起動して指定した URL を開き、複数のビューポート幅のスクリーンショットを一度にまとめて保存します。
+
+### インストール
+
+1. [最新版のページ](https://github.com/annrie/ResponsiveShot/releases/latest)から、`.zip` のファイルをダウンロードします（Intel / Apple Silicon 共通）。
+2. 展開して、ResponsiveShot を「アプリケーション」フォルダに入れます。
+3. 下の「初回の起動」のとおりに開きます。
+
+使うには、Mac に Chrome または Chromium も必要です。[必要なもの](#必要なもの)にあるほかの道具は、ソースからビルドするときだけ使います。
+
+### 初回の起動
+
+ResponsiveShot は Apple の公証を受けていないため、最初に開くと macOS に止められます。警告を閉じてから、次のとおりに開いてください。2 回目からは普通に開けます。
+
+- **macOS 15 以降:** 「システム設定」→「プライバシーとセキュリティ」を開き、下のほうの「セキュリティ」で「このまま開く」を押します。確認の画面でもう一度「このまま開く」を押し、ログインパスワードを入力します。設定にボタンが出るのは、アプリを開こうとしてから約 1 時間です。
+- **macOS 14 以前:** アプリを右クリックして「開く」を選びます。
 
 ### 主な機能
 
@@ -305,7 +335,7 @@ lipo -archs src-tauri/target/universal-apple-darwin/release/bundle/macos/Respons
 x86_64 arm64
 ```
 
-アプリは未署名です。初回起動時は、アプリを右クリックして「開く」を選ぶか、隔離属性を解除してください:
+アプリはアドホック署名のみで、公証は受けていません。[初回の起動](#初回の起動)の手順の代わりに、ターミナルで隔離属性を解除しても開けます:
 
 ```bash
 xattr -dr com.apple.quarantine ResponsiveShot.app
